@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="二叉平衡树 AVL 学习资料：在线翻阅课件，查看、复制和下载 C++ 实现。">
+  <meta name="theme-color" content="#f6f7f9">
+  <title>二叉平衡树 · AVL 学习资料</title>
+  <link rel="stylesheet" href="./vendor/pdf_viewer.css">
+  <link rel="stylesheet" href="./vendor/highlight.css">
+  <link rel="stylesheet" href="./reader.css">
+  <script src="./vendor/highlight.min.js" defer></script>
+  <script src="./reader.js" type="module"></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="heading">
+      <div class="identity"><span class="monogram" aria-hidden="true">AVL</span><span>学习资料 <span class="identity-divider">/</span> 数据结构</span></div>
+      <div class="title-row"><div><p class="eyebrow">BALANCED BINARY SEARCH TREE</p><h1>二叉平衡树</h1><p class="description">从平衡因子、四种旋转，到插入与删除的 C++ 实现。</p></div><span class="edition">实验 15 <span>F 题</span></span></div>
+    </header>
+
+    <div class="section-bar">
+      <div class="tabs" role="tablist" aria-label="学习资料">
+        <button id="slides-tab" role="tab" aria-selected="true" aria-controls="slides-panel" tabindex="0">课件<span>08</span></button>
+        <button id="code-tab" role="tab" aria-selected="false" aria-controls="code-panel" tabindex="-1">代码<span>C++</span></button>
+      </div>
+      <span class="section-note">课件与实现，放在一起。</span>
+    </div>
+
+    <section id="slides-panel" role="tabpanel" aria-labelledby="slides-tab">
+      <div id="reader-shell" class="reader-shell">
+        <div class="toolbar" aria-label="课件工具栏">
+          <button id="outline-toggle" type="button" aria-controls="outline" aria-expanded="true">目录</button>
+          <div class="paging">
+            <button id="previous" type="button" aria-label="上一页" disabled>←</button>
+            <form id="page-form"><label for="page-number" class="sr-only">页码</label><input id="page-number" name="page" type="number" value="1" min="1" max="8" required aria-label="页码"><span aria-hidden="true">/</span><span id="page-count">8</span></form>
+            <button id="next" type="button" aria-label="下一页" disabled>→</button>
+          </div>
+          <label class="zoom-label"><span class="sr-only">缩放</span><select id="zoom" aria-label="缩放"><option value="fit">适应宽度</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
+          <button id="search-toggle" type="button" aria-expanded="false" aria-controls="search-panel">搜索</button>
+          <button id="fullscreen" type="button">全屏</button>
+        </div>
+        <div id="search-panel" class="search-panel" hidden>
+          <form id="search-form"><label class="sr-only" for="search-query">搜索课件文字</label><input id="search-query" type="search" placeholder="搜索课件文字，例如：旋转" required><button type="submit">查找</button></form>
+          <p id="search-status" role="status"></p><ul id="search-results" aria-label="搜索结果"></ul>
+        </div>
+        <div class="reader-grid">
+          <aside id="outline" class="outline" aria-label="课件目录"><p class="outline-heading">课件目录 <span>8 页</span></p><ol id="chapter-list"></ol></aside>
+          <div id="stage" class="stage" tabindex="0" aria-label="课件阅读区域，左右方向键翻页" aria-busy="true"><div id="paper" class="paper"></div></div>
+        </div>
+        <div class="reader-foot"><span id="reader-status" role="status" aria-live="polite">正在加载课件…</span><span>← → 翻页</span></div>
+      </div>
+    </section>
+
+    <section id="code-panel" role="tabpanel" aria-labelledby="code-tab" hidden>
+      <div class="code-card"><div class="code-heading"><div><span class="file-indicator" aria-hidden="true"></span><strong>F.cpp</strong><span id="line-count" class="muted">C++</span></div><button id="copy-code" type="button" disabled>复制代码</button></div><div class="code-scroll" tabindex="0" aria-label="C++ 源代码"><div class="code-grid"><pre id="line-numbers" class="line-numbers" aria-hidden="true"></pre><pre><code id="code-body" class="language-cpp"></code></pre></div></div><div class="code-foot"><span id="code-status" role="status" aria-live="polite">正在加载代码…</span><span>插入 · 删除 · 平衡与旋转</span></div></div>
+    </section>
+
+    <section class="downloads" aria-labelledby="downloads-title"><div><h2 id="downloads-title">带走这份资料</h2><p>保留课件，也保留可以运行的实现。</p></div><div class="download-links"><a href="./assets/avl.pptx" download="二叉平衡树.pptx">原始 PPT<span>↓</span></a><a href="./assets/avl.pdf" download="二叉平衡树.pdf">PDF 课件<span>↓</span></a><a href="./assets/F.cpp" download="F.cpp">C++ 代码<span>↓</span></a></div></section>
+    <p id="error-message" class="error-message" role="alert" hidden></p>
+    <footer class="page-footer"><span>AVL / 二叉平衡树</span><span>学习，记录，反复理解。</span></footer>
+  </main>
+</body>
+</html>
