@@ -114,13 +114,6 @@ element('zoom').addEventListener('change', event => {
   void renderPage();
 });
 
-element('outline').hidden = innerWidth <= 800;
-element('outline-toggle').setAttribute('aria-expanded', String(!element('outline').hidden));
-element('outline-toggle').addEventListener('click', () => {
-  element('outline').hidden = !element('outline').hidden;
-  element('outline-toggle').setAttribute('aria-expanded', String(!element('outline').hidden));
-  void renderPage();
-});
 titles.forEach((title, index) => {
   const item = document.createElement('li');
   const button = document.createElement('button');
@@ -211,8 +204,8 @@ async function initialize() {
   const locationState = new URLSearchParams(location.hash.slice(1));
   state.page = Math.min(titles.length, Math.max(1, Math.trunc(Number(locationState.get('page'))) || 1));
   selectView(locationState.get('view') === 'code' ? 'code' : 'slides');
-  const loading = getDocument({ url: './assets/avl.pdf', cMapUrl: './vendor/cmaps/', cMapPacked: true, standardFontDataUrl: './vendor/standard_fonts/', wasmUrl: './vendor/wasm/', iccUrl: './vendor/iccs/', isEvalSupported: false, stopAtErrors: true });
-  const codeResponse = await fetch('./assets/F.cpp');
+  const loading = getDocument({ url: './assets/avl.pdf?v=20261213-2', cMapUrl: './vendor/cmaps/', cMapPacked: true, standardFontDataUrl: './vendor/standard_fonts/', wasmUrl: './vendor/wasm/', iccUrl: './vendor/iccs/', isEvalSupported: false, stopAtErrors: true });
+  const codeResponse = await fetch('./assets/F.cpp?v=20261213-2');
   if (!codeResponse.ok) throw new Error(`Code HTTP ${codeResponse.status}`);
   state.code = await codeResponse.text();
   element('code-body').innerHTML = window.hljs.highlight(state.code, { language: 'cpp' }).value;

@@ -111,19 +111,38 @@ node* erase(node*head,long long k)
     }
     else
     {
-        if(head->left==NULL || head->right==NULL)
+        // 没有左孩子
+        if (head->left == NULL)
         {
-            node*p=head->left;
-            if(p==NULL) p=head->right;
+            node* p = head->right;
             delete head;
             return p;
         }
-        // 右子树最小的结点是当前结点的中序后继
-        node*p=head->right;
-        while(p->left!=NULL) p=p->left;
-        head->key=p->key;
-        head->val=p->val;
-        head->right=erase(head->right,p->key);
+        // 没有右孩子
+        else if (head->right == NULL)
+        {
+            node* p = head->left;
+            delete head;
+            return p;
+        }
+        // 两个孩子都有
+        else
+        {
+            // 找右子树最小的节点
+            node* p = head->right;
+
+            while (p->left != NULL)
+            {
+                p = p->left;
+            }
+
+            // 用中序后继替换当前节点
+            head->key = p->key;
+            head->val = p->val;
+
+            // 删除原来的后继节点
+            head->right = erase(head->right, p->key);
+        }
     }
     return balance(head);
 }
@@ -140,6 +159,7 @@ int main()
 {
     ios::sync_with_stdio(false);
     cin.tie(NULL);
+
     int n;
     while(cin>>n)
     {
@@ -156,6 +176,7 @@ int main()
             }
 
             node*p=head;
+            
             if(op==2)
             {
                 while(p!=NULL && p->right!=NULL) p=p->right;

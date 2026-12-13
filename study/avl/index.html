@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./vendor/highlight.css">
   <link rel="stylesheet" href="./reader.css">
   <script src="./vendor/highlight.min.js" defer></script>
-  <script src="./reader.js" type="module"></script>
+  <script src="./reader.js?v=20261213-2" type="module"></script>
 </head>
 <body>
   <main class="workspace">
@@ -24,13 +24,11 @@
         <button id="slides-tab" role="tab" aria-selected="true" aria-controls="slides-panel" tabindex="0">课件<span>08</span></button>
         <button id="code-tab" role="tab" aria-selected="false" aria-controls="code-panel" tabindex="-1">代码<span>C++</span></button>
       </div>
-      <span class="section-note">课件与实现，放在一起。</span>
     </div>
 
     <section id="slides-panel" role="tabpanel" aria-labelledby="slides-tab">
       <div id="reader-shell" class="reader-shell">
         <div class="toolbar" aria-label="课件工具栏">
-          <button id="outline-toggle" type="button" aria-controls="outline" aria-expanded="true">目录</button>
           <div class="paging">
             <button id="previous" type="button" aria-label="上一页" disabled>←</button>
             <form id="page-form"><label for="page-number" class="sr-only">页码</label><input id="page-number" name="page" type="number" value="1" min="1" max="8" required aria-label="页码"><span aria-hidden="true">/</span><span id="page-count">8</span></form>
@@ -56,7 +54,7 @@
       <div class="code-card"><div class="code-heading"><div><span class="file-indicator" aria-hidden="true"></span><strong>F.cpp</strong><span id="line-count" class="muted">C++</span></div><button id="copy-code" type="button" disabled>复制代码</button></div><div class="code-scroll" tabindex="0" aria-label="C++ 源代码"><div class="code-grid"><pre id="line-numbers" class="line-numbers" aria-hidden="true"></pre><pre><code id="code-body" class="language-cpp"></code></pre></div></div><div class="code-foot"><span id="code-status" role="status" aria-live="polite">正在加载代码…</span><span>插入 · 删除 · 平衡与旋转</span></div></div>
     </section>
 
-    <section class="downloads" aria-labelledby="downloads-title"><div><h2 id="downloads-title">带走这份资料</h2><p>保留课件，也保留可以运行的实现。</p></div><div class="download-links"><a href="./assets/avl.pptx" download="二叉平衡树.pptx">原始 PPT<span>↓</span></a><a href="./assets/avl.pdf" download="二叉平衡树.pdf">PDF 课件<span>↓</span></a><a href="./assets/F.cpp" download="F.cpp">C++ 代码<span>↓</span></a></div></section>
+    <section class="downloads" aria-labelledby="downloads-title"><div><h2 id="downloads-title">带走这份资料</h2><p>保留课件，也保留可以运行的实现。</p></div><div class="download-links"><a href="./assets/avl.pptx?v=20261213-2" download="二叉平衡树.pptx">PPT 课件<span>↓</span></a><a href="./assets/avl.pdf?v=20261213-2" download="二叉平衡树.pdf">PDF 课件<span>↓</span></a><a href="./assets/F.cpp?v=20261213-2" download="F.cpp">C++ 代码<span>↓</span></a></div></section>
     <p id="error-message" class="error-message" role="alert" hidden></p>
     <footer class="page-footer"><span>AVL / 二叉平衡树</span><span>学习，记录，反复理解。</span></footer>
   </main>
